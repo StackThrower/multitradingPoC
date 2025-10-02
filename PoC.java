@@ -19,8 +19,8 @@ public class PoC {
     static final int MAX_SHARDS = 16;                     // max shards to scale up to
     static final int QUEUE_CAPACITY = 1024;               // bounded queue size per shard (backpressure)
     static final int NUM_PRODUCERS = Math.max(4, Runtime.getRuntime().availableProcessors());
-    static final int NUM_CUSTOMERS = 2_000;               // number of distinct customers (keys)
-    static final int ORDERS_PER_CUSTOMER = 25;            // total orders per customer (=> total orders)
+    static final int NUM_CUSTOMERS = 200;                 // number of distinct customers (keys)
+    static final int ORDERS_PER_CUSTOMER = 10;            // total orders per customer (=> total orders)
     static final long DISPATCH_OFFER_TIMEOUT_MS = 50;     // dispatcher backpressure timeout per attempt
     static final int METRICS_EVERY_SECONDS = 3;           // periodic metrics print interval
 
@@ -35,9 +35,9 @@ public class PoC {
     static final int SCALE_UP_STEP = 2;                   // add this many shards when scaling up
 
     // Processing delays (simulate real work)
-    static final int VALIDATE_MAX_MS = 5;
-    static final int ENRICH_MAX_MS = 7;
-    static final int PERSIST_MAX_MS = 10;
+    static final int VALIDATE_MAX_MS = 3;
+    static final int ENRICH_MAX_MS = 5;
+    static final int PERSIST_MAX_MS = 7;
 
     // Random failure probabilities per stage (0.0 - 1.0)
     static final double VALIDATE_FAIL_PROB = 0.01;
